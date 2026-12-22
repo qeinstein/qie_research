@@ -1,59 +1,119 @@
-# Benchmarking Quantum-Inspired Feature Encodings as Explicit High-Dimensional Representations in Classical Machine Learning
+# Is the encoding map a source of quantum advantage?
 
-Research proposal date: January 26, 2026
+Code, results and LaTeX source for **A Matched Spectral Benchmark of Quantum Inspired Feature Maps** by Toheeb Ogunade, Taofeek Kassim and Etinosa Osaro.
 
-## Abstract
+Paper: [arXiv:2605.24324](https://arxiv.org/abs/2605.24324)
 
-This project investigates whether quantum-inspired feature encodings (QIE), specifically amplitude, angle, and basis encodings, provide measurable advantages as explicit high-dimensional representations inside fully classical machine learning pipelines. The central goal is to separate representational effects from hardware claims by benchmarking QIE against strong classical baselines under matched architecture, feature-budget, and optimization constraints. In addition to predictive performance, the study evaluates information preservation, spectral structure, effective rank, conditioning, centered kernel alignment, neural tangent kernel behavior, convergence stability, and classical overhead. The benchmark suite is designed to include non-trivial tabular data, image classification, and at least one stress-test dataset with high-rank noise or high intrinsic dimensionality so that any observed gains are tested under realistic representational pressure rather than simple accuracy-only settings.
+Before a quantum model can learn from classical data, the data has to be encoded into a quantum state. We tested whether that encoding step helps by itself. We ran the three standard encodings (amplitude, angle and basis) as ordinary feature maps and compared them with classical baselines given the same number of output features.
 
-The repository is organized for a three-person team operating through versioned repository records and reviewed Pull Requests. Project management, experiment logging, manuscript development, citation maintenance, and review decisions are recorded under `records/` and linked from Pull Requests, with tracked artifacts and explicit verification criteria. Large datasets, cached encodings, and heavyweight model artifacts are intentionally excluded from Git history; instead, provenance, checksums, manifests, and summary outputs are versioned so the full workflow remains reproducible and reviewable.
+**They didn't help.** Across 30 comparisons (3 encodings on 10 datasets), no encoding was significantly better than the best classical baseline. 27 were significantly worse and 3 were near-ties.
 
-## Research Focus
+This only covers fixed encodings on classical data. It says nothing about trainable circuits, entanglement or data that comes from quantum systems.
 
-- Compare amplitude, angle, and basis encodings as explicit differentiable feature maps.
-- Benchmark against matched-capacity classical baselines: scaled linear, RBF, polynomial, random Fourier features, and learned embeddings.
-- Include a simple but non-handicapped MLP baseline so QIE is not only compared against kernel-style methods.
-- Measure not only accuracy and F1, but also NTK behavior, feature-space geometry, conditioning, spectral decay, convergence dynamics, memory cost, and encoding wall-clock overhead.
-- Determine whether any gains are uniquely geometric, numerically equivalent to classical kernels, or negative relative to matched baselines.
+## Results
 
-## Benchmark Fairness Commitments
+Mean test accuracy. Dry Bean and high-dimensional parity use ten seeds, the rest use five.
 
-- Match output feature dimensionality or representational budget across QIE and classical baselines.
-- Match optimization budget, regularization family, and tuning effort rather than allowing stronger tuning only for the preferred method.
-- Include at least one genuinely difficult stress-test dataset with high-rank noise or high intrinsic dimensionality.
-- Treat practical overhead as a first-class outcome: if encoding cost dominates training cost, that finding is reported as a limitation, not hidden in the appendix.
-- Require explanation-oriented analysis, not accuracy-only reporting, through NTK, CKA, effective-rank, conditioning, and spectral diagnostics.
+| Dataset | Amplitude | Angle | Basis | Best classical |
+| --- | ---: | ---: | ---: | --- |
+| Wine | 0.628 | 0.972 | 0.917 | **0.978** raw linear |
+| Breast Cancer | 0.779 | **0.977** | 0.940 | 0.975 PyTorch MLP |
+| Dry Bean | 0.260 | 0.928 | 0.920 | **0.931** PyTorch MLP |
+| Credit Card Fraud | 0.999 | 0.999 | 0.999 | **0.999** MLP |
+| Fashion-MNIST | 0.821 | 0.823 | 0.819 | **0.859** PyTorch MLP |
+| CIFAR-10 | 0.378 | 0.306 | 0.328 | **0.457** RBF SVM |
+| HIGGS | 0.643 | 0.658 | 0.669 | **0.748** PyTorch MLP |
+| High-dimensional parity | 0.485 | 0.497 | 0.504 | **0.524** PyTorch MLP |
+| High-rank noise | **0.795** | 0.780 | 0.699 | **0.795** RBF SVM |
+| Covertype | 0.587 | 0.725 | 0.724 | **0.859** MLP |
 
-## Repository Operating Rules
+The near-ties are angle on Wine, angle on Breast Cancer and amplitude on high-rank noise. All methods stay close to chance on parity.
 
-- `main` is protected and receives changes only through reviewed Pull Requests.
-- Every meaningful task starts from a repository record when it affects scope, experiments, decisions, or phase closure, and ends with linked evidence in a Pull Request.
-- Manuscript edits, code edits, data-provenance updates, and bibliography changes all follow semantic commit rules.
-- Raw and processed data are logged through manifests and metadata, not committed as large binaries.
-- Publication-ready figures, tables, and summary metrics are committed; caches, checkpoints, and transient logs are not.
+Why each encoding falls short:
 
-## Core Governance Documents
+- **Amplitude** puts every sample on the unit sphere, which throws away magnitude. The features can collapse to almost one dimension (effective rank 1.04 on Dry Bean).
+- **Angle** is nearly the same representation as the raw features. Its similarity to them (linear CKA) is at least 0.95 on 7 of 10 datasets.
+- **Basis** gives a different representation, but its binary geometry doesn't match the smooth class boundaries in these tasks.
 
-- [CONTRIBUTING.md](CONTRIBUTING.md)
-- [EXECUTION_PLAN.md](EXECUTION_PLAN.md)
-- [STRUCTURE.md](STRUCTURE.md)
-- [phase_outcome_matrix.md](docs/governance/phase_outcome_matrix.md)
+### Sample sizes
 
-## Planned Study Stages
+The larger image and tabular datasets were subsampled to keep the sweep affordable. These are the sizes used, before the 80/20 train/test split:
 
-1. Scope lock and narrative freeze.
-2. Infrastructure and determinism verification.
-3. Numerical behavior audit before training.
-4. Dataset freeze with explicit high-rank or high-intrinsic-dimensional stress tests.
-5. Full matched-budget benchmark sweep.
-6. NTK, CKA, rank, conditioning, and overhead analysis.
-7. Drafting, reviewer hardening, and submission packaging.
+| Dataset | Samples used | Full dataset |
+| --- | ---: | ---: |
+| Fashion-MNIST | 10,000 | 70,000 |
+| CIFAR-10 | 10,000 | 60,000 |
+| Covertype | 50,000 | 581,012 |
+| HIGGS | 500,000 | 11,000,000 |
 
-The root execution plan is specified in [EXECUTION_PLAN.md](EXECUTION_PLAN.md). The focused benchmark rules are also maintained in [benchmark_execution_plan.md](docs/benchmark_execution_plan.md).
+The limits are set by `max_samples` in [`configs/`](configs/), and each file in [`results/metrics/`](results/metrics/) records the split it used. The RBF SVM baseline trains on at most 20,000 samples.
 
-## Repository Expectations
+## Run it
 
-- Use feature branches with record-linked names when a repository record exists.
-- Keep one scientific claim or implementation concern per Pull Request.
-- Record final phase outcomes in `records/phases/` before merging summary manuscripts or result tables.
-- Treat negative or equivalence outcomes as valid research endpoints rather than fallback narratives.
+Needs Python 3.11 or newer.
+
+```bash
+git clone https://github.com/qeinstein/qie_research.git
+cd qie_research
+pip install -r requirements-runpod.txt torch
+pip install -e .
+```
+
+Quick check on Wine, with no download:
+
+```bash
+python3 -m qie_research.runner configs/smoke_test.yaml --seed 42
+```
+
+One dataset and seed:
+
+```bash
+python3 -m qie_research.datasets.prepare_dry_bean   # download once
+python3 -m qie_research.runner configs/dry_bean.yaml --seed 42
+```
+
+Wine, Breast Cancer and the two synthetic datasets need no download.
+
+The five-seed sweep on all ten datasets, which downloads the data first:
+
+```bash
+./scripts/run_full_sweep.sh --skip-install
+```
+
+This overwrites the files in `results/metrics/`. To rebuild the tables and figures from them:
+
+```bash
+python3 -m qie_research.analysis.aggregate_results
+python3 -m qie_research.analysis.statistical_tests
+python3 -m qie_research.analysis.spectral_attribution
+```
+
+`./scripts/render.sh` builds the paper. It installs TeX Live if `pdflatex` is missing.
+
+## What's in here
+
+| Folder | Contents |
+| --- | --- |
+| [`src/qie_research/`](src/qie_research/) | Encodings, models, dataset preparation, runner and analysis |
+| [`configs/`](configs/) | One config per dataset, and the seeds |
+| [`results/`](results/) | Metrics and logs for every run, summary tables and figures |
+| [`paper/`](paper/) | LaTeX source |
+| [`scripts/`](scripts/) | Full sweep, retries, RunPod setup and paper build |
+| [`tests/`](tests/) | Unit and feature tests |
+| [`docs/`](docs/) | [Original plan](docs/EXECUTION_PLAN.md), [folder map](docs/STRUCTURE.md) and working rules |
+| [`records/`](records/) | Notes from each phase of the project |
+
+To contribute, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Cite
+
+```bibtex
+@misc{ogunade2026matched,
+  title         = {A Matched Spectral Benchmark of Quantum Inspired Feature Maps},
+  author        = {Ogunade, Toheeb and Kassim, Taofeek and Osaro, Etinosa},
+  year          = {2026},
+  eprint        = {2605.24324},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2605.24324}
+}
+```

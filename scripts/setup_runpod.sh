@@ -1,8 +1,11 @@
 #!/bin/bash
 # RunPod environment bootstrap for QIE research sweep.
 # Run this once after SSHing into the pod, from inside the repo directory.
-# Usage: bash setup_runpod.sh
+# Usage: bash scripts/setup_runpod.sh
 set -euo pipefail
+
+# Work from the repo root, wherever this is called from.
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 echo "=== [1/3] Installing Python dependencies ==="
 pip install --upgrade pip
@@ -39,4 +42,4 @@ mkdir -p data/raw data/processed results/metrics
 echo ""
 echo "=== Setup complete. ==="
 echo "Run the sweep with:"
-echo "  ./run_full_sweep.sh --skip-install"
+echo "  ./scripts/run_full_sweep.sh --skip-install"

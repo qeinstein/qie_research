@@ -65,7 +65,7 @@ python -m qie_research.runner configs/smoke_test.yaml
 
 ### 4. Determinism smoke test
 
-[`tests/test_determinism.py`](../../tests/test_determinism.py) runs the
+[`tests/feature/test_determinism.py`](../../tests/feature/test_determinism.py) runs the
 runner twice on [`configs/smoke_test.yaml`](../../configs/smoke_test.yaml)
 and asserts that metrics, output dimensions, encoding names, encoding params,
 dataset split sizes, and seed are identical across both runs.
@@ -93,7 +93,7 @@ added to register the package and allow editable install via `pip install -e .`.
 ## Smoke Run Results
 
 Single run on UCI Wine, seed=42, logistic regression.  Full output at
-[`results/metrics/smoke_test_wine.json`](../../results/metrics/smoke_test_wine.json):
+`results/metrics/smoke_test_wine.json`:
 
 | Encoding | Accuracy | F1 macro | d_out | Enc time | Train time |
 |---|---|---|---|---|---|
@@ -125,8 +125,8 @@ to `Locked`.
 - Encoding implementations: [`src/qie_research/encodings/`](../../src/qie_research/encodings/)
 - Config schema: [`configs/smoke_test.yaml`](../../configs/smoke_test.yaml)
 - Runner: [`src/qie_research/runner.py`](../../src/qie_research/runner.py)
-- Determinism test: [`tests/test_determinism.py`](../../tests/test_determinism.py)
-- Smoke run output: [`results/metrics/smoke_test_wine.json`](../../results/metrics/smoke_test_wine.json)
+- Determinism test: [`tests/feature/test_determinism.py`](../../tests/feature/test_determinism.py)
+- Smoke run output: `results/metrics/smoke_test_wine.json`
 - Dependencies: [`requirements.txt`](../../requirements.txt), [`pyproject.toml`](../../pyproject.toml)
 
 ## Completion Checklist

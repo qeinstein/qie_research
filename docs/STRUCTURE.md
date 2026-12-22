@@ -11,13 +11,19 @@ This is the current tracked repository structure. Add new folders only when real
 |   |-- raw/                  Original source-aligned data. Large files are ignored.
 |   |-- processed/            Model-ready data generated from code and tracked run metadata. Large files are ignored.
 |   |-- metadata/             Tracked dataset notes, provenance, checksums, and schemas.
+|-- configs/                  One YAML config per dataset, plus the seed registry.
 |-- docs/                     Project plans and governance documents.
 |   |-- governance/           Logging, commit, review, reference, phase protocols, and record templates.
+|-- paper/                    LaTeX source of the paper. Figures and bibliography are symlinks.
 |-- references/               Bibliography and reading notes.
 |   |-- bibtex/               Canonical BibTeX file.
 |   |-- reading_notes/        Notes keyed by citation or paper topic, including PDF source details when needed.
 |-- results/                  Reviewable outputs from experiments and analysis.
-|   |-- metrics/              Metric summaries, NTK summaries, statistical tests, and compact CSV outputs.
+|   |-- metrics/              One JSON file per dataset and seed.
+|   |-- logs/                 One log file per dataset and seed.
+|   |-- summary/              Aggregated CSVs, including the statistical tests.
+|   |-- figures/              Figures used in the paper.
+|-- scripts/                  Sweep, retry, RunPod setup, and paper build scripts.
 |-- src/                      Project source code.
 |   |-- qie_research/         Importable Python package.
 |       |-- analysis/          Benchmark analysis, NTK analysis, representation metrics, and statistics.
@@ -33,10 +39,11 @@ This is the current tracked repository structure. Add new folders only when real
 
 ## Root Files
 
-- `README.md`: project overview, abstract, and operating rules.
-- `EXECUTION_PLAN.md`: the main eight-week execution plan.
+- `README.md`: findings, results, and how to run the code.
 - `CONTRIBUTING.md`: Git workflow and review rules.
-- `STRUCTURE.md`: this folder map.
+- `pyproject.toml`: package definition.
+- `requirements.txt`: pinned environment used for development.
+- `requirements-runpod.txt`: the same pins without the CUDA packages and torch.
 - `.gitignore`: prevents large data, secrets, caches, and build artifacts from entering Git.
 
 ## Rules
@@ -47,5 +54,5 @@ This is the current tracked repository structure. Add new folders only when real
 - Put all reusable scientific code under `src/qie_research/`.
 - Put raw data, processed data, and generated logs in purpose-specific folders when they exist, but keep large files out of Git.
 - Put compact, paper-relevant outputs in `results/`.
-- Track manuscript-facing claims and prose changes through records, reviews, and linked result artifacts until a dedicated manuscript workspace is added.
+- Track manuscript-facing claims and prose changes through records, reviews, and linked result artifacts, and keep the manuscript source in `paper/`.
 - Put operational records in `records/`.

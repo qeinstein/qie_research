@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
-# Compile paper_full.tex into paper_full.pdf.
+# Compile paper/main.tex into paper/main.pdf.
 #
-# Run from the repo root:
-#   chmod +x render.sh   (first time only)
-#   ./render.sh
+# Usage: ./scripts/render.sh
 #
 # Supports: Ubuntu/Debian, macOS (Homebrew), Windows WSL.
 # If pdflatex is not installed, this script installs TeX Live first.
 
 set -euo pipefail
 
-TEX=paper_full
+TEX=main
+
+# The paper's figures and bibliography are relative to paper/.
+cd "$(dirname "${BASH_SOURCE[0]}")/../paper"
 
 # Detect the operating system so we know which package manager to use.
 detect_os() {
@@ -61,9 +62,9 @@ else
     echo "pdflatex found: $(command -v pdflatex)"
 fi
 
-# Make sure we are in the right directory.
+# Make sure the paper source is where we expect it.
 if [[ ! -f "$TEX.tex" ]]; then
-    echo "Error: $TEX.tex not found in $(pwd). Run this script from the repo root."
+    echo "Error: $TEX.tex not found in $(pwd)."
     exit 1
 fi
 
@@ -93,7 +94,7 @@ pdflatex -interaction=nonstopmode -halt-on-error "$TEX.tex"
 
 echo ""
 echo "Done. PDF saved to: $(pwd)/$TEX.pdf"
-echo "Run ./render.sh again any time you edit the paper."
+echo "Run ./scripts/render.sh again any time you edit the paper."
 echo ""
 
 # Open the PDF if a viewer is available.

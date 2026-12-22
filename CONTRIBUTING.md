@@ -56,7 +56,7 @@ Every Pull Request must include:
 
 ## Reference Library Rules
 
-- Follow [reference_library_maintenance.md](docs/governance/reference_library_maintenance.md) for every bibliography or PDF update.
+- Follow [references/README.md](references/README.md) for every bibliography or PDF update.
 - Bibliography-only changes should use a dedicated `ref/` branch unless the citation is inseparable from a manuscript claim.
 
 ## Branch Protection Expectations

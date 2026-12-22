@@ -32,7 +32,6 @@ Pygments==2.20.0
 pytest==9.0.3
 python-dateutil==2.9.0.post0
 PyYAML==6.0.3
--e git+ssh://git@github.com/qeinstein/qie_research@1009d5d16efc65f99e9cc62eea0d363fe678112e#egg=qie_research
 scikit-learn==1.8.0
 scipy==1.17.1
 six==1.17.0

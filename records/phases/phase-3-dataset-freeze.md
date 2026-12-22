@@ -163,7 +163,7 @@ to `Frozen`.
 - Manifest: [`data/metadata/dataset_manifest.json`](../../data/metadata/dataset_manifest.json)
 - Prep scripts: [`src/qie_research/datasets/`](../../src/qie_research/datasets/)
 - Configs: [`configs/`](../../configs/)
-- Verified run outputs: [`results/metrics/wine.json`](../../results/metrics/wine.json), [`results/metrics/breast_cancer.json`](../../results/metrics/breast_cancer.json), [`results/metrics/high_dim_parity.json`](../../results/metrics/high_dim_parity.json), [`results/metrics/high_rank_noise.json`](../../results/metrics/high_rank_noise.json)
+- Verified run outputs: [`results/metrics/wine/`](../../results/metrics/wine/), [`results/metrics/breast_cancer/`](../../results/metrics/breast_cancer/), [`results/metrics/high_dim_parity/`](../../results/metrics/high_dim_parity/), [`results/metrics/high_rank_noise/`](../../results/metrics/high_rank_noise/)
 
 ## Completion Checklist
 

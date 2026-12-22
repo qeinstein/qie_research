@@ -13,4 +13,4 @@ Every experiment should map to a repository record under `records/experiments/` 
 - Track encoding wall-clock and memory overhead separately from model-training cost.
 - Flag any case where encoding overhead is large enough to undermine practical usefulness.
 
-The root execution plan is in [EXECUTION_PLAN.md](../EXECUTION_PLAN.md). The focused benchmark rules are in [benchmark_execution_plan.md](benchmark_execution_plan.md).
+The execution plan is in [EXECUTION_PLAN.md](EXECUTION_PLAN.md). The focused benchmark rules are in [benchmark_execution_plan.md](benchmark_execution_plan.md).

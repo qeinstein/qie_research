@@ -3,10 +3,13 @@ set -uo pipefail
 
 # QIE Research: Retry Failed Runs
 # Reads results/failed_runs.txt and reruns only the failed (config, seed) pairs.
-# Usage: ./retry_failed.sh [--torch-only]
+# Usage: ./scripts/retry_failed.sh [--torch-only]
 #
 # You can also rerun a single specific run directly:
 #   python3 -m qie_research.runner configs/higgs.yaml --seed 1337
+
+# Work from the repo root, wherever this is called from.
+cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 
 TORCH_FLAG=""
 for arg in "$@"; do

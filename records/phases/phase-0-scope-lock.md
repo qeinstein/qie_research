@@ -228,13 +228,13 @@ Week 0 establishes the conceptual, analytical, and experimental constraints need
 
 ## Required Evidence And Artifact Paths
 
-- Frozen title: [README.md](../../README.md) and [EXECUTION_PLAN.md](../../EXECUTION_PLAN.md).
+- Frozen title: [README.md](../../README.md) and [EXECUTION_PLAN.md](../../docs/EXECUTION_PLAN.md).
 - Frozen abstract and project framing: [README.md](../../README.md).
-- Frozen objective and research contract: [EXECUTION_PLAN.md](../../EXECUTION_PLAN.md).
-- Frozen encoding set: [EXECUTION_PLAN.md](../../EXECUTION_PLAN.md).
-- Frozen baseline set: [EXECUTION_PLAN.md](../../EXECUTION_PLAN.md).
-- Dataset envelope: [EXECUTION_PLAN.md](../../EXECUTION_PLAN.md).
-- Matched-budget and matched-tuning rules: [EXECUTION_PLAN.md](../../EXECUTION_PLAN.md) and [docs/benchmark_execution_plan.md](../../docs/benchmark_execution_plan.md).
+- Frozen objective and research contract: [EXECUTION_PLAN.md](../../docs/EXECUTION_PLAN.md).
+- Frozen encoding set: [EXECUTION_PLAN.md](../../docs/EXECUTION_PLAN.md).
+- Frozen baseline set: [EXECUTION_PLAN.md](../../docs/EXECUTION_PLAN.md).
+- Dataset envelope: [EXECUTION_PLAN.md](../../docs/EXECUTION_PLAN.md).
+- Matched-budget and matched-tuning rules: [EXECUTION_PLAN.md](../../docs/EXECUTION_PLAN.md) and [docs/benchmark_execution_plan.md](../../docs/benchmark_execution_plan.md).
 - Branch-protected workflow rules: [CONTRIBUTING.md](../../CONTRIBUTING.md) and [docs/governance/peer_review_protocol.md](../../docs/governance/peer_review_protocol.md).
 - Phase verification standard: [docs/governance/phase_outcome_matrix.md](../../docs/governance/phase_outcome_matrix.md).
 - Repository-record workflow: [records/README.md](../README.md).

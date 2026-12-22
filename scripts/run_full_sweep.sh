@@ -3,12 +3,15 @@ set -uo pipefail
 # Note: -e is intentionally omitted so individual run failures don't abort the sweep.
 
 # QIE Research: Full Experimental Sweep Master Script
-# Usage: ./run_full_sweep.sh [--torch-only] [--skip-install]
+# Usage: ./scripts/run_full_sweep.sh [--torch-only] [--skip-install]
 #
 # Runs all 10 datasets × 5 seeds = 500 total (dataset, method) evaluations.
 # Results  -> results/metrics/<dataset>_seed<N>.json
 # Logs     -> results/logs/<dataset>_seed<N>.txt
 # Failures -> results/failed_runs.txt  (one "config seed" entry per failed run)
+
+# Work from the repo root, wherever this is called from.
+cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 
 TORCH_FLAG=""
 SKIP_INSTALL=0
@@ -93,7 +96,7 @@ echo "    Total : $TOTAL"
 echo "    Failed: $N_FAILED"
 if [ "$N_FAILED" -gt 0 ]; then
     echo "    Failed runs listed in: $FAILED_LOG"
-    echo "    Rerun them with: ./retry_failed.sh"
+    echo "    Rerun them with: ./scripts/retry_failed.sh"
 fi
 echo "    Results -> results/metrics/"
 echo "    Logs    -> results/logs/"

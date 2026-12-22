@@ -128,3 +128,6 @@ data/processed/**/*
 *.orig
 *.rej
 nohup.out
+
+# Built paper (published on arXiv)
+paper/main.pdf
